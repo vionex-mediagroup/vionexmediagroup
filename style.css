@@ -33,7 +33,6 @@
   --transition-base: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Reset & Base */
 *,
 *::before,
 *::after {
@@ -110,7 +109,6 @@ code {
   color: var(--text-primary);
 }
 
-/* Accessibility Skip Link */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -133,7 +131,6 @@ code {
   outline-offset: 3px;
 }
 
-/* Layout Utilities */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -165,7 +162,7 @@ code {
   top: 0;
   z-index: 1000;
   height: var(--header-height);
-  background: rgba(7, 7, 8, 0.9);
+  background: rgba(7, 7, 8, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -179,51 +176,50 @@ code {
   gap: 20px;
 }
 
-/* Brand Logo (Vionex Media Group) */
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: var(--text-primary);
   flex-shrink: 0;
 }
 
-.brand-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-primary);
-  transition: transform var(--transition-fast), color var(--transition-fast);
+.brand-logo-img {
+  height: 46px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  border-radius: 4px;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-.brand-logo:hover .brand-icon {
-  color: var(--accent-red);
-  transform: scale(1.04);
+.brand-logo:hover .brand-logo-img {
+  transform: scale(1.03);
+  opacity: 0.92;
 }
 
-.brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
+.footer-logo-img {
+  height: 54px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
-.brand-title {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+.project-logo-img {
+  max-height: 135px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
-.brand-subtitle {
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  color: var(--text-secondary);
-  margin-top: 4px;
+.banner-logo-img {
+  max-height: 150px;
+  max-width: 240px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
-/* Desktop Menu */
 .nav-list {
   display: flex;
   align-items: center;
@@ -267,7 +263,6 @@ code {
   gap: 12px;
 }
 
-/* Mobile Hamburger Toggle */
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -500,7 +495,6 @@ code {
   gap: 14px;
 }
 
-/* Corporate Snapshot Card */
 .hero-panel {
   background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
   border: 1px solid var(--border-subtle);
@@ -613,7 +607,7 @@ code {
 }
 
 /* ==========================================================================
-   Project Visual Cards & Custom Brand Lockups
+   Project Visual Cards
    ========================================================================== */
 .projects-grid {
   display: grid;
@@ -667,72 +661,6 @@ code {
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
   color: var(--text-secondary);
-}
-
-/* Vionex Music TV Lockup (Inspired by Red Play TV Badge) */
-.tv-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.tv-lockup-text {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.75rem;
-  line-height: 0.96;
-  letter-spacing: 0.06em;
-  color: #ffffff;
-}
-
-.tv-play-badge {
-  width: 66px;
-  height: 60px;
-  background: linear-gradient(135deg, #ff1c14 0%, #b80400 100%);
-  clip-path: polygon(0% 4%, 100% 50%, 0% 96%);
-  display: flex;
-  align-items: center;
-  padding-left: 11px;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.05rem;
-  color: #ffffff;
-}
-
-.tv-lockup.large .tv-lockup-text {
-  font-size: 2.2rem;
-}
-
-.tv-lockup.large .tv-play-badge {
-  width: 80px;
-  height: 74px;
-  font-size: 1.25rem;
-  padding-left: 14px;
-}
-
-/* Vionex Radio Lockup (Inspired by Red Signal Arcs) */
-.radio-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.radio-lockup-text {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.75rem;
-  line-height: 0.96;
-  letter-spacing: 0.06em;
-  color: #ffffff;
-}
-
-.radio-lockup.large .radio-lockup-text {
-  font-size: 2.2rem;
 }
 
 .card-body {
@@ -813,7 +741,7 @@ code {
 
 .channel-emblem-card {
   flex-shrink: 0;
-  padding: 36px 42px;
+  padding: 28px 36px;
   background: rgba(0, 0, 0, 0.65);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -833,7 +761,6 @@ code {
   color: var(--text-muted);
 }
 
-/* About Page Grid */
 .about-grid {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
@@ -907,7 +834,6 @@ code {
   margin-bottom: 12px;
 }
 
-/* Our Projects Showcase List */
 .showcase-list {
   display: flex;
   flex-direction: column;
@@ -958,7 +884,6 @@ code {
   gap: 12px;
 }
 
-/* Channel Detail Pages */
 .channel-grid {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr;
@@ -1001,7 +926,6 @@ code {
   font-size: 0.9rem;
 }
 
-/* Vionex Radio Visual Stream Console */
 .radio-stream-console {
   margin-top: 32px;
   background: linear-gradient(145deg, #15151a 0%, #0b0b0e 100%);
@@ -1098,7 +1022,6 @@ code {
   font-size: 0.92rem;
 }
 
-/* Contact Page */
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
