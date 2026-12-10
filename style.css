@@ -8,6 +8,7 @@
   --bg-elevated: #101013;
   --bg-surface: #16161b;
   --bg-surface-hover: #1d1d24;
+  --bg-screen: #1b1b1f;
 
   --text-primary: #ffffff;
   --text-secondary: #b4b4be;
@@ -152,6 +153,10 @@ code {
 
 .text-accent {
   color: var(--accent-red);
+}
+
+.is-hidden {
+  display: none;
 }
 
 /* ==========================================================================
@@ -455,26 +460,6 @@ code {
   align-items: center;
 }
 
-.eyebrow-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
-  margin-bottom: 22px;
-  background: var(--accent-red-soft);
-  border: 1px solid rgba(225, 6, 0, 0.4);
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #ffffff;
-}
-
-.eyebrow-badge .live-dot {
-  background-color: var(--accent-red);
-}
-
 .hero-title {
   font-size: clamp(2.35rem, 4.6vw, 3.85rem);
   font-weight: 900;
@@ -740,7 +725,7 @@ code {
   margin-top: 26px;
 }
 
-/* Web TV Embed Console */
+/* Web TV Stage & Transport Console */
 .web-tv-console {
   margin-bottom: 52px;
   background: linear-gradient(155deg, #15151a 0%, #09090c 100%);
@@ -766,6 +751,13 @@ code {
   gap: 12px;
 }
 
+.vmg-tv-mini-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
 .web-tv-actions {
   display: flex;
   align-items: center;
@@ -773,23 +765,94 @@ code {
   gap: 10px;
 }
 
-.tv-embed-frame {
+.vmg-tv-screen-area {
   position: relative;
   width: 100%;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  background: var(--bg-screen);
   border-radius: var(--radius-md);
-  background: #000000;
   border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.tv-embed-frame iframe {
+.vmg-tv-poster-stage {
   position: absolute;
-  inset: 0;
+  inset: 0 0 42px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.vmg-tv-poster-image {
+  display: block;
+  max-width: 78%;
+  max-height: 82%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.vmg-tv-video {
+  position: absolute;
+  inset: 0 0 42px 0;
   width: 100%;
-  height: 100%;
-  border: 0;
+  height: calc(100% - 42px);
+  object-fit: contain;
+  background: #000000;
+}
+
+.vmg-tv-controls-bar {
+  position: relative;
+  z-index: 3;
+  height: 42px;
+  padding: 0 14px;
+  background: rgba(16, 16, 20, 0.94);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vmg-tv-ctrl-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+
+.vmg-tv-ctrl-btn:hover {
+  color: var(--text-primary);
+}
+
+.vmg-tv-time-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vmg-tv-seek-bar {
+  flex: 1;
+  accent-color: var(--text-secondary);
+  height: 4px;
+  cursor: pointer;
+}
+
+.vmg-tv-volume-bar {
+  width: 76px;
+  accent-color: var(--text-secondary);
+  height: 4px;
+  cursor: pointer;
 }
 
 .tv-embed-footer {
@@ -1251,6 +1314,17 @@ code {
     left: 14px;
     right: auto;
     width: 28px;
+  }
+}
+
+@media (max-width: 680px) {
+  .vmg-tv-volume-bar {
+    display: none;
+  }
+
+  .vmg-tv-poster-image {
+    max-width: 88%;
+    max-height: 78%;
   }
 }
 
