@@ -7,6 +7,10 @@
 (function () {
   "use strict";
 
+  const WEB_TV_STREAM_URL = "";
+  const KICK_CHANNEL_URL = "https://kick.com/VionexMusicTV";
+  const DEFAULT_ROUTE = "home";
+
   const PAGE_METADATA = {
     home: {
       title: "Vionex Media Group — Independent International Music & Media",
@@ -40,19 +44,28 @@
     }
   };
 
-  const DEFAULT_ROUTE = "home";
-  const KICK_CHANNEL_URL = "https://kick.com/VionexMusicTV";
   const views = document.querySelectorAll(".page-view");
   const navLinks = document.querySelectorAll(".nav-link");
   const routeTriggers = document.querySelectorAll("[data-route]");
   const menuToggle = document.getElementById("menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
-  const tvIframe = document.getElementById("vionex-tv-iframe");
-  const tvRefreshBtn = document.getElementById("tv-refresh-btn");
   const metaDescriptionTag = document.querySelector('meta[name="description"]');
   const ogTitleTag = document.querySelector('meta[property="og:title"]');
   const ogDescriptionTag = document.querySelector('meta[property="og:description"]');
   const yearSpan = document.getElementById("current-year");
+
+  /* Web TV Stage & Transport Elements */
+  const tvVideo = document.getElementById("vmgTvVideo");
+  const tvPosterStage = document.getElementById("vmgTvPosterStage");
+  const tvReloadBtn = document.getElementById("vmgTvReloadBtn");
+  const tvPlayPauseBtn = document.getElementById("vmgTvPlayPauseBtn");
+  const tvTimeLabel = document.getElementById("vmgTvTimeLabel");
+  const tvSeekBar = document.getElementById("vmgTvSeekBar");
+  const tvMuteBtn = document.getElementById("vmgTvMuteBtn");
+  const tvVolumeBar = document.getElementById("vmgTvVolumeBar");
+  const tvPipBtn = document.getElementById("vmgTvPipBtn");
+  const tvFullscreenBtn = document.getElementById("vmgTvFullscreenBtn");
+  const tvScreenArea = document.querySelector(".vmg-tv-screen-area");
 
   function closeMobileMenu() {
     if (!primaryNav || !menuToggle) return;
@@ -120,6 +133,128 @@
     return Object.prototype.hasOwnProperty.call(PAGE_METADATA, hash) ? hash : DEFAULT_ROUTE;
   }
 
+  /* Web TV Stage & Transport Controls */
+  function setTvPosterMode() {
+    if (tvVideo) {
+      tvVideo.pause();
+      tvVideo.removeAttribute("src");
+      tvVideo.load();
+      tvVideo.classList.add("is-hidden");
+    }
+    if (tvPosterStage) {
+      tvPosterStage.classList.remove("is-hidden");
+    }
+    if (tvPlayPauseBtn) {
+      tvPlayPauseBtn.innerHTML = "&#9654;";
+    }
+  }
+
+  function loadTvStream() {
+    const url = WEB_TV_STREAM_URL.trim();
+    if (!url) {
+      setTvPosterMode();
+      return;
+    }
+
+    if (tvPosterStage) {
+      tvPosterStage.classList.add("is-hidden");
+    }
+    if (tvVideo) {
+      tvVideo.classList.remove("is-hidden");
+      tvVideo.src = url;
+      tvVideo.load();
+      tvVideo.play().catch(() => {});
+    }
+  }
+
+  if (tvReloadBtn) {
+    tvReloadBtn.addEventListener("click", loadTvStream);
+  }
+
+  if (tvPlayPauseBtn && tvVideo) {
+    tvPlayPauseBtn.addEventListener("click", () => {
+      if (!WEB_TV_STREAM_URL.trim()) {
+        loadTvStream();
+        return;
+      }
+      if (tvVideo.paused) {
+        tvVideo.play().catch(() => {});
+      } else {
+        tvVideo.pause();
+      }
+    });
+
+    tvVideo.addEventListener("play", () => {
+      tvPlayPauseBtn.innerHTML = "&#10074;&#10074;";
+    });
+
+    tvVideo.addEventListener("pause", () => {
+      tvPlayPauseBtn.innerHTML = "&#9654;";
+    });
+
+    tvVideo.addEventListener("timeupdate", () => {
+      const current = Math.floor(tvVideo.currentTime || 0);
+      const mins = Math.floor(current / 60);
+      const secs = String(current % 60).padStart(2, "0");
+      if (tvTimeLabel) {
+        tvTimeLabel.textContent = `${mins}:${secs}`;
+      }
+      if (tvSeekBar && tvVideo.duration && Number.isFinite(tvVideo.duration)) {
+        tvSeekBar.value = String(Math.floor((tvVideo.currentTime / tvVideo.duration) * 100));
+      }
+    });
+
+    tvVideo.addEventListener("error", () => {
+      setTvPosterMode();
+    });
+  }
+
+  if (tvSeekBar && tvVideo) {
+    tvSeekBar.addEventListener("input", () => {
+      if (tvVideo.duration && Number.isFinite(tvVideo.duration)) {
+        tvVideo.currentTime = (Number(tvSeekBar.value) / 100) * tvVideo.duration;
+      }
+    });
+  }
+
+  if (tvVolumeBar && tvVideo) {
+    tvVolumeBar.addEventListener("input", () => {
+      tvVideo.volume = Number(tvVolumeBar.value);
+      tvVideo.muted = tvVideo.volume === 0;
+    });
+  }
+
+  if (tvMuteBtn && tvVideo) {
+    tvMuteBtn.addEventListener("click", () => {
+      tvVideo.muted = !tvVideo.muted;
+      tvMuteBtn.innerHTML = tvVideo.muted ? "&#128263;" : "&#128266;";
+    });
+  }
+
+  if (tvPipBtn && tvVideo && document.pictureInPictureEnabled) {
+    tvPipBtn.addEventListener("click", async () => {
+      try {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (!tvVideo.classList.contains("is-hidden")) {
+          await tvVideo.requestPictureInPicture();
+        }
+      } catch (_) {}
+    });
+  }
+
+  if (tvFullscreenBtn && tvScreenArea) {
+    tvFullscreenBtn.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await tvScreenArea.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (_) {}
+    });
+  }
+
   routeTriggers.forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       const targetRoute = trigger.getAttribute("data-route");
@@ -132,22 +267,6 @@
       }
     });
   });
-
-  if (tvRefreshBtn && tvIframe) {
-    tvRefreshBtn.addEventListener("click", () => {
-      const currentSrc = tvIframe.getAttribute("src");
-      if (!currentSrc) return;
-      tvRefreshBtn.disabled = true;
-      tvRefreshBtn.textContent = "Refreshing...";
-      tvIframe.setAttribute("src", "");
-
-      window.setTimeout(() => {
-        tvIframe.setAttribute("src", currentSrc);
-        tvRefreshBtn.disabled = false;
-        tvRefreshBtn.innerHTML = "&#8635; Refresh Stream";
-      }, 250);
-    });
-  }
 
   if (menuToggle) {
     menuToggle.addEventListener("click", toggleMobileMenu);
@@ -178,5 +297,6 @@
     yearSpan.textContent = String(new Date().getFullYear());
   }
 
+  loadTvStream();
   activateRoute(getRouteFromHash(), { updateHash: false, scrollTop: false });
 })();
