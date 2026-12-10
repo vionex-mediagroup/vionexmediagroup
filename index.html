@@ -54,13 +54,12 @@
 
       <div class="header-actions">
         <a
-          href="https://kick.com/VionexMusicTV"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#music-tv"
+          data-route="music-tv"
           class="btn btn-sm btn-accent header-live-btn"
         >
           <span class="live-dot" aria-hidden="true"></span>
-          WATCH LIVE
+          WEB TV LIVE
         </a>
 
         <button
@@ -100,12 +99,20 @@
 
             <div class="hero-cta-group">
               <a
+                href="#music-tv"
+                data-route="music-tv"
+                class="btn btn-primary"
+              >
+                <span>WATCH WEB TV — MUSIC TV</span>
+              </a>
+
+              <a
                 href="https://kick.com/VionexMusicTV"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-primary"
+                class="btn btn-outline"
               >
-                <span>WATCH LIVE — MUSIC TV</span>
+                <span>OPEN ON KICK.COM</span>
                 <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M7 17L17 7M17 7H8M17 7V16" />
                 </svg>
@@ -173,7 +180,7 @@
             <span class="section-kicker">FLAGSHIP PLATFORMS</span>
             <h2 class="section-title">Our Projects</h2>
             <p class="section-subtitle">
-              Watch our international music television channel or listen to our online radio stream.
+              Watch our international music television channel on Web TV or Kick.com, and listen to our online radio stream.
             </p>
           </div>
 
@@ -193,17 +200,24 @@
                 </div>
                 <h3 class="card-title">Vionex Music TV</h3>
                 <p class="card-description">
-                  An internet-based international music television channel featuring global music videos, contemporary hits, themed programming blocks, and curated visual playlists.
+                  An internet-based international music television channel featuring global music videos, contemporary hits, themed programming blocks, and curated visual playlists—available on Web TV and Kick.com.
                 </p>
 
                 <div class="card-actions">
                   <a
+                    href="#music-tv"
+                    data-route="music-tv"
+                    class="btn btn-primary"
+                  >
+                    WATCH WEB TV
+                  </a>
+                  <a
                     href="https://kick.com/VionexMusicTV"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn btn-primary"
+                    class="btn btn-outline"
                   >
-                    WATCH LIVE
+                    Kick.com
                   </a>
                   <a href="#music-tv" class="btn btn-ghost" data-route="music-tv">
                     Channel Details
@@ -369,12 +383,12 @@
                 <ul class="feature-tags">
                   <li>International Pop &amp; Hits</li>
                   <li>Thematic Weekly Blocks</li>
-                  <li>High-Bitrate Stream</li>
+                  <li>Web TV &amp; Kick.com</li>
                 </ul>
 
                 <div class="showcase-actions">
                   <a href="#music-tv" class="btn btn-primary" data-route="music-tv">
-                    Open Channel Page
+                    Watch Web TV
                   </a>
                   <a
                     href="https://kick.com/VionexMusicTV"
@@ -382,7 +396,7 @@
                     rel="noopener noreferrer"
                     class="btn btn-outline"
                   >
-                    WATCH LIVE
+                    OPEN ON KICK.COM
                   </a>
                 </div>
               </div>
@@ -436,22 +450,25 @@
         <div class="container">
           <div class="channel-header-layout">
             <div>
-              <span class="section-kicker">FLAGSHIP TELEVISION CHANNEL</span>
+              <span class="section-kicker">FLAGSHIP TELEVISION CHANNEL · WEB TV &amp; KICK</span>
               <h1 id="tv-heading" class="page-title">Vionex Music TV</h1>
               <p class="channel-tagline">“Where the World of Music Comes to Life”</p>
               <p class="page-lead">
-                An international internet-based music television channel broadcasting music videos, contemporary chart hits, and curated thematic music blocks in English.
+                Watch Vionex Music TV live right here on Web TV or open the stream directly on Kick.com.
               </p>
 
               <div class="banner-cta">
+                <a href="#web-tv-player" class="btn btn-primary btn-lg">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  WATCH ON WEB TV
+                </a>
                 <a
                   href="https://kick.com/VionexMusicTV"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary btn-lg"
+                  class="btn btn-outline btn-lg"
                 >
-                  <span class="live-dot" aria-hidden="true"></span>
-                  WATCH LIVE
+                  WATCH ON KICK.COM
                 </a>
               </div>
             </div>
@@ -469,6 +486,60 @@
 
       <div class="section">
         <div class="container">
+          <!-- Web TV Embed Player + Kick.com Dual Access -->
+          <div id="web-tv-player" class="web-tv-console" aria-label="Vionex Music TV Web TV Player">
+            <div class="web-tv-top">
+              <div class="web-tv-status">
+                <span class="console-badge">
+                  <span class="live-dot" aria-hidden="true"></span> WEB TV STREAM
+                </span>
+                <span class="console-host">kick.com/VionexMusicTV</span>
+              </div>
+
+              <div class="web-tv-actions">
+                <button
+                  type="button"
+                  id="tv-refresh-btn"
+                  class="btn btn-sm btn-outline"
+                >
+                  &#8635; Refresh Stream
+                </button>
+                <a
+                  href="https://kick.com/VionexMusicTV"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-primary"
+                >
+                  Open on Kick.com &#8599;
+                </a>
+              </div>
+            </div>
+
+            <div class="tv-embed-frame">
+              <iframe
+                id="vionex-tv-iframe"
+                src="https://player.kick.com/VionexMusicTV"
+                title="Vionex Music TV Live Web TV Player"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="tv-embed-footer">
+              <p>
+                Streaming via Vionex Music TV Web TV and official Kick channel:
+                <a
+                  href="https://kick.com/VionexMusicTV"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-stream-link"
+                >
+                  https://kick.com/VionexMusicTV
+                </a>
+              </p>
+            </div>
+          </div>
+
           <div class="channel-grid">
             <div class="channel-main">
               <h2>International Music Television Concept</h2>
@@ -519,14 +590,14 @@
             <aside class="channel-sidebar">
               <div class="info-box highlight-box">
                 <h3>Watch Online</h3>
-                <p>Tune in to our live music television broadcast anytime.</p>
+                <p>Watch on Web TV above or open the live broadcast directly on Kick.com.</p>
                 <a
                   href="https://kick.com/VionexMusicTV"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary btn-full"
                 >
-                  WATCH LIVE
+                  WATCH ON KICK.COM
                 </a>
               </div>
 
@@ -543,7 +614,7 @@
                   </li>
                   <li>
                     <span class="spec-key">Distribution</span>
-                    <span class="spec-val">Internet-Based</span>
+                    <span class="spec-val">Web TV &amp; Kick.com</span>
                   </li>
                   <li>
                     <span class="spec-key">Territory</span>
@@ -701,17 +772,26 @@
               <div class="contact-links-stack">
                 <div class="contact-channel-row">
                   <div>
-                    <span class="spec-key">Vionex Music TV</span>
+                    <span class="spec-key">Vionex Music TV (Web TV &amp; Kick)</span>
                     <p class="channel-url-text">https://kick.com/VionexMusicTV</p>
                   </div>
-                  <a
-                    href="https://kick.com/VionexMusicTV"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-sm btn-primary"
-                  >
-                    WATCH LIVE
-                  </a>
+                  <div class="contact-row-actions">
+                    <a
+                      href="#music-tv"
+                      data-route="music-tv"
+                      class="btn btn-sm btn-outline"
+                    >
+                      WEB TV
+                    </a>
+                    <a
+                      href="https://kick.com/VionexMusicTV"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-sm btn-primary"
+                    >
+                      KICK.COM
+                    </a>
+                  </div>
                 </div>
 
                 <div class="contact-channel-row">
@@ -811,7 +891,7 @@
         <div class="footer-col">
           <h3 class="footer-heading">Projects</h3>
           <ul class="footer-links">
-            <li><a href="#music-tv" data-route="music-tv">Vionex Music TV</a></li>
+            <li><a href="#music-tv" data-route="music-tv">Vionex Music TV (Web TV)</a></li>
             <li><a href="#radio" data-route="radio">Vionex Radio</a></li>
           </ul>
         </div>
@@ -820,12 +900,17 @@
           <h3 class="footer-heading">Live Streams</h3>
           <ul class="footer-links">
             <li>
+              <a href="#music-tv" data-route="music-tv">
+                Vionex Music TV — WEB TV
+              </a>
+            </li>
+            <li>
               <a
                 href="https://kick.com/VionexMusicTV"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Vionex Music TV — WATCH LIVE
+                Vionex Music TV — KICK.COM
               </a>
             </li>
             <li>
