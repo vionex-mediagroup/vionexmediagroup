@@ -99,12 +99,11 @@
 
             <div class="hero-cta-group">
               <a
-                href="https://vionex-mediagroup.github.io/vionexmusictv/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#music-tv"
+                data-route="music-tv"
                 class="btn btn-primary"
               >
-                <span>WATCH WEB TV &mdash; MUSIC TV</span>
+                <span>WATCH WEB TV — MUSIC TV</span>
               </a>
 
               <a
@@ -206,9 +205,8 @@
 
                 <div class="card-actions">
                   <a
-                    href="https://vionex-mediagroup.github.io/vionexmusictv/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#music-tv"
+                    data-route="music-tv"
                     class="btn btn-primary"
                   >
                     WATCH WEB TV
@@ -488,48 +486,96 @@
 
       <div class="section">
         <div class="container">
-          <!-- Web TV Embed Player + Kick.com Dual Access -->
+          <!-- Web TV Stage & Transport Console -->
           <div id="web-tv-player" class="web-tv-console" aria-label="Vionex Music TV Web TV Player">
             <div class="web-tv-top">
               <div class="web-tv-status">
+                <img
+                  src="vionex-music-tv.png"
+                  alt=""
+                  class="vmg-tv-mini-logo"
+                />
                 <span class="console-badge">
-                  <span class="live-dot" aria-hidden="true"></span> WEB TV STREAM
+                  <span class="live-dot" aria-hidden="true"></span> WEB TV
                 </span>
-                <span class="console-host">kick.com/VionexMusicTV</span>
+                <span class="console-host">Vionex Music TV</span>
               </div>
 
               <div class="web-tv-actions">
                 <button
                   type="button"
-                  id="tv-refresh-btn"
-                  class="btn btn-sm btn-outline"
+                  id="vmgTvReloadBtn"
+                  class="btn btn-sm btn-primary"
                 >
-                  &#8635; Refresh Stream
+                  <span>&#8635;</span>
+                  <span>Reload Stream</span>
                 </button>
                 <a
                   href="https://kick.com/VionexMusicTV"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-sm btn-primary"
+                  class="btn btn-sm btn-outline"
                 >
                   Open on Kick.com &#8599;
                 </a>
               </div>
             </div>
 
-            <div class="tv-embed-frame">
-              <iframe
-                id="vionex-tv-iframe"
-                src="https://player.kick.com/VionexMusicTV"
-                title="Vionex Music TV Live Web TV Player"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowfullscreen
-              ></iframe>
+            <div class="vmg-tv-screen-area">
+              <video
+                id="vmgTvVideo"
+                class="vmg-tv-video is-hidden"
+                playsinline
+                controls
+              ></video>
+
+              <div id="vmgTvPosterStage" class="vmg-tv-poster-stage">
+                <img
+                  src="vionex-music-tv.png"
+                  alt="Vionex Music TV"
+                  class="vmg-tv-poster-image"
+                />
+              </div>
+
+              <div class="vmg-tv-controls-bar" role="region" aria-label="Player controls">
+                <button type="button" id="vmgTvPlayPauseBtn" class="vmg-tv-ctrl-btn" aria-label="Play or Pause">
+                  &#9654;
+                </button>
+                <span id="vmgTvTimeLabel" class="vmg-tv-time-label">0:00</span>
+                <input
+                  type="range"
+                  id="vmgTvSeekBar"
+                  class="vmg-tv-seek-bar"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Stream progress"
+                />
+                <button type="button" id="vmgTvMuteBtn" class="vmg-tv-ctrl-btn" aria-label="Mute or Unmute">
+                  &#128266;
+                </button>
+                <input
+                  type="range"
+                  id="vmgTvVolumeBar"
+                  class="vmg-tv-volume-bar"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value="1"
+                  aria-label="Volume"
+                />
+                <button type="button" id="vmgTvPipBtn" class="vmg-tv-ctrl-btn" aria-label="Picture in Picture">
+                  &#9635;
+                </button>
+                <button type="button" id="vmgTvFullscreenBtn" class="vmg-tv-ctrl-btn" aria-label="Fullscreen">
+                  &#9974;
+                </button>
+              </div>
             </div>
 
             <div class="tv-embed-footer">
               <p>
-                Streaming via Vionex Music TV Web TV and official Kick channel:
+                Official Kick channel:
                 <a
                   href="https://kick.com/VionexMusicTV"
                   target="_blank"
@@ -942,8 +988,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-```[cite: 11]
-
-### Quick Check
-* Open the Home tab, click **WATCH WEB TV — MUSIC TV**, and verify it opens `[https://vionex-mediagroup.github.io/vionexmusictv/](https://vionex-mediagroup.github.io/vionexmusictv/)` in a new tab without switching to the internal `#music-tv` section[cite: 11, 12].
-* Do you also want the **WATCH WEB TV** button on the Vionex Music TV card below it on the Home tab to open `[https://vionex-mediagroup.github.io/vionexmusictv/](https://vionex-mediagroup.github.io/vionexmusictv/)`?
