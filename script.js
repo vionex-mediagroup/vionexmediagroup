@@ -1,7 +1,7 @@
 /**
  * Vionex Media Group — Official Website Script
  * Handles client-side multi-view navigation, dynamic SEO metadata,
- * active menu states, and responsive mobile drawer accessibility.
+ * active menu states, responsive mobile drawer accessibility, and Web TV controls.
  */
 
 (function () {
@@ -21,12 +21,12 @@
     projects: {
       title: "Our Projects — Vionex Media Group",
       description:
-        "Explore Vionex Media Group's flagship projects: Vionex Music TV on Kick and Vionex Radio on IsMyRadio."
+        "Explore Vionex Media Group's flagship projects: Vionex Music TV on Web TV & Kick and Vionex Radio on IsMyRadio."
     },
     "music-tv": {
-      title: "Vionex Music TV — International Music Television | Vionex Media Group",
+      title: "Vionex Music TV — Web TV & International Music Television | Vionex Media Group",
       description:
-        "Watch Vionex Music TV live on Kick. International music videos, contemporary hits, and curated thematic programming blocks."
+        "Watch Vionex Music TV live on Web TV or Kick. International music videos, contemporary hits, and curated thematic programming blocks."
     },
     radio: {
       title: "Vionex Radio — International Internet Radio | Vionex Media Group",
@@ -41,11 +41,14 @@
   };
 
   const DEFAULT_ROUTE = "home";
+  const KICK_CHANNEL_URL = "https://kick.com/VionexMusicTV";
   const views = document.querySelectorAll(".page-view");
   const navLinks = document.querySelectorAll(".nav-link");
   const routeTriggers = document.querySelectorAll("[data-route]");
   const menuToggle = document.getElementById("menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
+  const tvIframe = document.getElementById("vionex-tv-iframe");
+  const tvRefreshBtn = document.getElementById("tv-refresh-btn");
   const metaDescriptionTag = document.querySelector('meta[name="description"]');
   const ogTitleTag = document.querySelector('meta[property="og:title"]');
   const ogDescriptionTag = document.querySelector('meta[property="og:description"]');
@@ -123,8 +126,28 @@
       if (!targetRoute) return;
       event.preventDefault();
       activateRoute(targetRoute, { updateHash: true, scrollTop: true });
+
+      if (trigger.getAttribute("data-open-kick") === "true") {
+        window.open(KICK_CHANNEL_URL, "_blank", "noopener,noreferrer");
+      }
     });
   });
+
+  if (tvRefreshBtn && tvIframe) {
+    tvRefreshBtn.addEventListener("click", () => {
+      const currentSrc = tvIframe.getAttribute("src");
+      if (!currentSrc) return;
+      tvRefreshBtn.disabled = true;
+      tvRefreshBtn.textContent = "Refreshing...";
+      tvIframe.setAttribute("src", "");
+
+      window.setTimeout(() => {
+        tvIframe.setAttribute("src", currentSrc);
+        tvRefreshBtn.disabled = false;
+        tvRefreshBtn.innerHTML = "&#8635; Refresh Stream";
+      }, 250);
+    });
+  }
 
   if (menuToggle) {
     menuToggle.addEventListener("click", toggleMobileMenu);
